@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRIFTWATCH: unfound differences drift when the tide bell rings. 96 levels, 8 scenes, 720 painted forms, 12 lie types, 4 modes, 288 stars.</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <section id="cover" aria-label="Cover and level atlas"></section>
+
+  <section id="stage" style="display:none" aria-label="Game">
+    <div id="hud">
+      <div class="hud-cell hud-level" id="hudLevel"></div>
+      <div class="hud-cell hud-found" id="hudFound"></div>
+      <div class="hud-cell hud-remain" id="hudRemain"></div>
+      <div class="hud-cell" id="hudTime"></div>
+      <div class="hud-cell" id="hudScore"></div>
+      <div class="hud-cell hud-bell" id="hudBell"></div>
+    </div>
+    <div id="hudSub">
+      <span id="hudLedger"></span>
+      <span id="hudToast" role="status"></span>
+    </div>
+    <canvas id="board" width="1280" height="536"
+      aria-label="Two near-identical pictures side by side. Click a difference in either picture to pin it. Unfound differences drift when the tide bell rings."></canvas>
+    <div id="controls">
+      <button id="btnHint">💡 <span id="hudHints">Hints</span></button>
+      <button id="btnPause">⏸ Pause (P)</button>
+      <button id="btnCodex">📖 Codex (Tab)</button>
+      <button id="btnMute">🔊 Sound (M)</button>
+      <button id="btnCover">⌂ Cover (Esc)</button>
+      <span class="controls-note">Click either picture · Arrows + Enter pin · found lies stay pinned, unfound lies drift at the bell</span>
+    </div>
+  </section>
+
+  <section id="codex" style="display:none" aria-label="Codex">
+    <div id="codexBody"></div>
+    <button id="codexClose" class="play-btn">← Back to the watch</button>
+  </section>
+
+  <div id="winModal" style="display:none" role="dialog" aria-modal="true">
+    <div class="win-card">
+      <h2 id="winTitle">ALL LIES PINNED</h2>
+      <div id="winStars"></div>
+      <p id="winStats"></p>
+      <div class="win-btns">
+        <button id="winNext" class="play-btn">Next level ▶</button>
+        <button id="winCover">Cover</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="countsStrip" aria-label="Content counts"></footer>
+</main>
+<script src="src/00-driftwatch-hook-and-registry.js"></script>
+<script src="src/01-seeded-rng-and-tide-clock.js"></script>
+<script src="src/02-twelve-lie-types.js"></script>
+<script src="src/03-thirty-archetypes-720-forms.js"></script>
+<script src="src/04-eight-scenes-96-levels.js"></script>
+<script src="src/05-paint-helpers-and-backdrops.js"></script>
+<script src="src/06-paint-buildings-and-plants.js"></script>
+<script src="src/07-paint-creatures-and-sky.js"></script>
+<script src="src/08-paint-objects-and-boat.js"></script>
+<script src="src/09-level-forge-seeded-twins.js"></script>
+<script src="src/10-sparse-high-pluck-audio.js"></script>
+<script src="src/11-render-twins-markers-and-rings.js"></script>
+<script src="src/12-cover-atlas-and-codex.js"></script>
+<script src="src/13-play-loop-bell-and-combo.js"></script>
+<script src="src/14-input-shot-director-and-boot.js"></script>
+</body>
+</html>
